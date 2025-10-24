@@ -57,8 +57,18 @@ def main():
 
 
 def setup_logging(arguments):
-    logging.basicConfig(format='%(message)s')
-    LOG.setLevel(loglevel(arguments))
+    """TODO: Implement this function"""
+    logging.basicConfig(
+        level=loglevel(arguments),
+        format='%(levelname)s: %(message)s'
+    )
+
+
+def loglevel(arguments):
+    """TODO: Implement this function"""
+    if arguments['--verbose']:
+        return logging.DEBUG
+    return logging.INFO
 
 
 def loglevel(arguments):
