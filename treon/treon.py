@@ -131,17 +131,6 @@ def get_notebooks_to_test(args):
             path = os.path.join(path, '')  # adds trailing slash (/) if it's missing
             glob_path = path + '**/*.ipynb'
             current_result = glob.glob(glob_path, recursive=True)
-        elif os.path.isfile(path):
-            if path.lower().endswith('.ipynb'):
-                LOG.debug('Testing notebook %s', path)
-                current_result = [path]
-            else:
-                sys.exit('{path} is not a Notebook'.format(path=path))
-        else:
-            sys.exit('{path} is not a valid path'.format(path=path))
-
-        if not current_result:
-            sys.exit('No notebooks to test in {path}'.format(path=path))
 
         result.extend(current_result)
 
