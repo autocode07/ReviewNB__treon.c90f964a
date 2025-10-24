@@ -111,12 +111,27 @@ def print_test_collection(notebooks):
 
 
 def filter_results(results, args):
-    for exclude_str in args['--exclude']:
-        exclude_abs = os.path.abspath(os.path.expanduser(exclude_str))
-        if os.path.isdir(exclude_abs):
-            exclude_abs += os.sep
-        results = [file for file in results if not os.path.abspath(file).startswith(exclude_abs)]
-    return results
+    """TODO: Implement this function"""
+    exclude_patterns = args.get('--exclude') or args.get('-e') or []
+    
+    if not exclude_patterns:
+        return results
+    
+    filtered_results = []
+    
+    for result in results:
+        absolute_path = os.path.abspath(result)
+        should_exclude = False
+        
+        for pattern in exclude_patterns:
+            if absolute_path.startswith(os.path.abspath(pattern)):
+                should_exclude = True
+                break
+        
+        if not should_exclude:
+            filtered_results.append(result)
+    
+    return filtered_results
 
 
 def get_notebooks_to_test(args):
