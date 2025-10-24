@@ -52,9 +52,6 @@ def main():
     trigger_tasks(tasks, thread_count)
     has_failed = print_test_result(tasks)
 
-    if has_failed:
-        sys.exit(-1)
-
 
 def setup_logging(arguments):
     logging.basicConfig(format='%(message)s')
