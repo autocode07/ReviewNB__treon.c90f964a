@@ -45,9 +45,7 @@ def main():
 
     setup_logging(arguments)
     LOG.info('Executing treon version %s', __version__)
-    thread_count = arguments['--threads'] or DEFAULT_THREAD_COUNT
     notebooks = get_notebooks_to_test(arguments)
-    tasks = [Task(notebook) for notebook in notebooks]
     print_test_collection(notebooks)
     trigger_tasks(tasks, thread_count)
     has_failed = print_test_result(tasks)
