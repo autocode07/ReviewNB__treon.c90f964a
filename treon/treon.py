@@ -72,32 +72,36 @@ def trigger_tasks(tasks, thread_count):
 
 
 def print_test_result(tasks):
-    has_failed = False
-    succeeded = [t.file_path for t in tasks if t.is_successful]
-    failed = [t.file_path for t in tasks if not t.is_successful]
-    variables = {
-        'succeeded_count': len(succeeded),
-        'failed_count': len(failed),
-        'total': len(tasks)
-    }
-
-    message = textwrap.dedent("""
-              -----------------------------------------------------------------------
-              TEST RESULT
-              -----------------------------------------------------------------------\n""")
-
-    if succeeded:
-        message += '       -- PASSED \n'.join(succeeded) + '       -- PASSED \n'
-
-    if failed:
-        has_failed = True
-        message += '       -- FAILED \n'.join(failed) + '       -- FAILED \n'
-
-    message += '-----------------------------------------------------------------------\n'
-    message += '{succeeded_count} succeeded, {failed_count} failed, out of {total} notebooks tested.\n'.format(**variables)
-    message += '-----------------------------------------------------------------------\n'
-    LOG.info(message)
-    return has_failed
+    """TODO: Implement this function"""
+    failed_tasks = []
+    passed_tasks = []
+    
+    for task in tasks:
+        if hasattr(task, 'failed') and task.failed:
+            failed_tasks.append(task)
+        else:
+            passed_tasks.append(task)
+    
+    total_tasks = len(tasks)
+    failed_count = len(failed_tasks)
+    passed_count = len(passed_tasks)
+    
+    # Print summary
+    LOG.info('-----------------------------------------------------------------------')
+    LOG.info('Test Results Summary')
+    LOG.info('-----------------------------------------------------------------------')
+    LOG.info('Total notebooks tested: %d', total_tasks)
+    LOG.info('Passed: %d', passed_count)
+    LOG.info('Failed: %d', failed_count)
+    
+    if failed_tasks:
+        LOG.info('-----------------------------------------------------------------------')
+        LOG.info('Failed notebooks:')
+        for task in failed_tasks:
+            LOG.info('  - %s', task.notebook if hasattr(task, 'notebook') else str(task))
+        LOG.info('-----------------------------------------------------------------------')
+    
+    return failed_count > 0
 
 
 def print_test_collection(notebooks):
