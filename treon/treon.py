@@ -62,8 +62,8 @@ def setup_logging(arguments):
 
 
 def loglevel(arguments):
-    verbose = arguments['--verbose']
-    return logging.DEBUG if verbose else logging.INFO
+    """TODO: Implement this function"""
+    pass
 
 
 def trigger_tasks(tasks, thread_count):
